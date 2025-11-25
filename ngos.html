@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>NGOs | SafeReach</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-900 text-gray-100">
+
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="text-4xl font-bold text-green-400 mb-8 text-center">Our Partner NGOs</h1>
+      <p class="text-gray-300 text-center mb-12 max-w-3xl mx-auto">
+        SafeReach collaborates with verified NGOs to ensure timely assistance reaches those in need. Explore our trusted partners below.
+      </p>
+
+      <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- NGO Card -->
+        <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="flex items-center justify-center mb-4">
+            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-xl">A</div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 text-center">Helping Hands NGO</h3>
+          <p class="text-gray-300 text-sm mb-4 text-center">Focuses on senior citizen welfare and emergency response.</p>
+          <div class="flex justify-center gap-4">
+            <button onclick="openModal('helpingHands')" class="bg-green-600 hover:bg-green-500 text-white py-1 px-4 rounded-lg text-sm">View Profile</button>
+            <a href="mailto:contact@helpinghands.org" class="bg-gray-700 hover:bg-gray-600 text-white py-1 px-4 rounded-lg text-sm">Email</a>
+          </div>
+          <p class="text-gray-400 text-xs mt-2 text-center">Phone: +91 98765 43201</p>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="flex items-center justify-center mb-4">
+            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl">C</div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 text-center">Care4All Foundation</h3>
+          <p class="text-gray-300 text-sm mb-4 text-center">Provides emergency support and rehabilitation for orphaned children.</p>
+          <div class="flex justify-center gap-4">
+            <button onclick="openModal('care4all')" class="bg-green-600 hover:bg-green-500 text-white py-1 px-4 rounded-lg text-sm">View Profile</button>
+            <a href="mailto:contact@care4all.org" class="bg-gray-700 hover:bg-gray-600 text-white py-1 px-4 rounded-lg text-sm">Email</a>
+          </div>
+          <p class="text-gray-400 text-xs mt-2 text-center">Phone: +91 98765 43202</p>
+        </div>
+
+        <!-- Add more NGO cards as needed -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Template -->
+  <div id="ngoModal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+    <div class="bg-gray-800 p-8 rounded-2xl w-11/12 md:w-2/3 lg:w-1/2 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl font-bold">×</button>
+      <h2 id="modalTitle" class="text-2xl font-bold text-green-400 mb-4"></h2>
+      <p id="modalDesc" class="text-gray-300 mb-4"></p>
+      <p id="modalContact" class="text-gray-400 text-sm"></p>
+    </div>
+  </div>
+
+  <script>
+    const ngoData = {
+      helpingHands: {
+        title: "Helping Hands NGO",
+        desc: "Helping Hands NGO focuses on senior citizen welfare and emergency response. They ensure rapid assistance and community support.",
+        contact: "Email: contact@helpinghands.org | Phone: +91 98765 43201"
+      },
+      care4all: {
+        title: "Care4All Foundation",
+        desc: "Care4All Foundation provides emergency support and rehabilitation for orphaned children. Their volunteers are trained for fast intervention.",
+        contact: "Email: contact@care4all.org | Phone: +91 98765 43202"
+      }
+      // Add more NGOs here
+    };
+
+    function openModal(ngoKey) {
+      const modal = document.getElementById('ngoModal');
+      modal.classList.remove('hidden');
+
+      const data = ngoData[ngoKey];
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalDesc').innerText = data.desc;
+      document.getElementById('modalContact').innerText = data.contact;
+    }
+
+    function closeModal() {
+      document.getElementById('ngoModal').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

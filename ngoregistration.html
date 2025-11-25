@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>NGO Registration | SafeReach</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-900 text-gray-100">
+
+  <div class="container mx-auto px-6 py-10 max-w-2xl">
+
+    <h1 class="text-4xl font-bold mb-6 text-center text-green-400">NGO Registration</h1>
+
+    <p class="text-gray-300 mb-8 text-center">
+      Join SafeReach’s verified partner network. Fill in your details to register your NGO.
+    </p>
+
+    <!-- REGISTRATION BOX -->
+    <div id="registrationBox">
+      <form id="ngoForm" class="bg-gray-800 p-6 rounded-lg shadow-md space-y-6">
+
+        <!-- NGO Info -->
+        <div>
+          <label class="block mb-1 text-gray-300 font-semibold">NGO Name</label>
+          <input id="ngoName" type="text" class="w-full px-3 py-2 bg-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-green-400" placeholder="Enter NGO name" required>
+        </div>
+
+        <div>
+          <label class="block mb-1 text-gray-300 font-semibold">Registration Number</label>
+          <input id="regNumber" type="text" class="w-full px-3 py-2 bg-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-green-400" placeholder="Official registration ID" required>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <label class="block mb-1 text-gray-300 font-semibold">Email</label>
+          <input id="ngoEmail" type="email" class="w-full px-3 py-2 bg-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-green-400" placeholder="contact@ngo.org" required>
+        </div>
+
+        <div>
+          <label class="block mb-1 text-gray-300 font-semibold">Phone</label>
+          <input id="ngoPhone" type="tel" class="w-full px-3 py-2 bg-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-green-400" placeholder="+91 98765 43210" required>
+        </div>
+
+        <!-- Address -->
+        <div>
+          <label class="block mb-1 text-gray-300 font-semibold">Address</label>
+          <textarea id="ngoAddress" class="w-full px-3 py-2 bg-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-green-400" rows="3" placeholder="Street, City, State, Pincode" required></textarea>
+        </div>
+
+        <button type="button" id="registerBtn" class="w-full bg-green-600 hover:bg-green-500 text-white py-3 rounded-lg font-semibold transition">
+          Register NGO
+        </button>
+
+      </form>
+    </div>
+
+    <p class="text-center mt-6 text-gray-400 text-sm">
+      Already registered? <a href="index.html" class="text-green-400 underline hover:text-green-300">Back to Home</a>
+    </p>
+
+  </div>
+
+  <script>
+    const registerBtn = document.getElementById('registerBtn');
+    const registrationBox = document.getElementById('registrationBox');
+
+    registerBtn.addEventListener('click', function() {
+      const name = document.getElementById('ngoName').value;
+      const reg = document.getElementById('regNumber').value;
+      const email = document.getElementById('ngoEmail').value;
+      const phone = document.getElementById('ngoPhone').value;
+      const address = document.getElementById('ngoAddress').value;
+
+      if(name && reg && email && phone && address) {
+        
+        // Fake saving data
+        localStorage.setItem('fakeNGO', JSON.stringify({
+          name, reg, email, phone, address
+        }));
+
+        // Replace form with success message
+        registrationBox.innerHTML = `
+          <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center">
+            <h2 class="text-green-400 text-3xl font-bold mb-4">Registration Successful!</h2>
+            <p class="text-gray-300 mb-4">Your NGO <span class="font-semibold">${name}</span> has been added to the SafeReach verification queue.</p>
+            <p class="text-gray-400 text-sm mb-6">
+              Our team will verify details and activate your account shortly.
+            </p>
+            <a href="index.html" class="block bg-green-600 hover:bg-green-500 text-white py-3 rounded-lg font-semibold transition">
+              Return to Home
+            </a>
+          </div>
+        `;
+
+      } else {
+        alert("Please fill all fields before submitting.");
+      }
+    });
+  </script>
+
+</body>
+</html>

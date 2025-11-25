@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Leaflet Map CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <title>Dashboard | SafeReach</title>
+</head>
+
+<body class="bg-gray-900 text-gray-100">
+
+  <div class="p-8 max-w-7xl mx-auto">
+
+    <!-- HEADER -->
+    <h1 class="text-4xl font-bold mb-8">Dashboard</h1>
+
+    <!-- STATS CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+      <div class="bg-gray-800 p-6 rounded-2xl shadow-lg">
+        <h3 class="text-gray-400">Total Cases</h3>
+        <p class="text-4xl font-bold mt-2">1,245</p>
+        <div class="h-2 mt-4 bg-gray-700 rounded">
+          <div class="w-3/4 h-full bg-green-400 rounded"></div>
+        </div>
+      </div>
+
+      <div class="bg-gray-800 p-6 rounded-2xl shadow-lg">
+        <h3 class="text-gray-400">Active NGOs</h3>
+        <p class="text-4xl font-bold mt-2">84</p>
+        <div class="h-2 mt-4 bg-gray-700 rounded">
+          <div class="w-2/3 h-full bg-blue-400 rounded"></div>
+        </div>
+      </div>
+
+      <div class="bg-gray-800 p-6 rounded-2xl shadow-lg">
+        <h3 class="text-gray-400">Resolved Cases</h3>
+        <p class="text-4xl font-bold mt-2">980</p>
+        <div class="h-2 mt-4 bg-gray-700 rounded">
+          <div class="w-4/5 h-full bg-purple-400 rounded"></div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- REPORTS OVER TIME SECTION -->
+<div class="bg-gray-800 p-6 rounded-2xl shadow-lg mb-12">
+  <h2 class="text-2xl font-bold mb-4">Reports Over Time</h2>
+  <canvas id="reportsChart" class="w-full h-64"></canvas>
+</div>
+
+<!-- CHART.JS SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx = document.getElementById('reportsChart').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'],
+      datasets: [
+        {
+          label: 'Children Cases',
+          data: [80, 120, 90, 160, 190, 150, 210, 240],
+          borderColor: 'rgb(59,130,246)',
+          backgroundColor: 'rgba(59,130,246,0.2)',
+          borderWidth: 3,
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4
+        },
+        {
+          label: 'Senior Citizen Cases',
+          data: [40, 60, 50, 70, 110, 130, 140, 150],
+          borderColor: 'rgb(34,197,94)',
+          backgroundColor: 'rgba(34,197,94,0.2)',
+          borderWidth: 3,
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#ccc' } } },
+      scales: {
+        x: { ticks: { color: '#aaa' }, grid: { color: '#333' } },
+        y: { ticks: { color: '#aaa' }, grid: { color: '#333' } }
+      }
+    }
+  });
+</script>
+
+
+
+    
+
+
+    <!-- MAP SECTION -->
+    <div class="bg-gray-800 p-6 rounded-2xl shadow-xl mb-20">
+      <h2 class="text-2xl font-bold mb-4">Active Cases Map</h2>
+      <div id="map" class="w-full h-96 rounded-xl"></div>
+    </div>
+
+  </div>
+
+
+  <!-- MAP SCRIPT -->
+  <script>
+    const map = L.map('map').setView([20.5937, 78.9629], 5);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19
+    }).addTo(map);
+
+    const cases = [
+      { lat: 19.0760, lng: 72.8777, msg: "Case #1044 - Mumbai" },
+      { lat: 28.7041, lng: 77.1025, msg: "Case #1032 - Delhi" },
+      { lat: 13.0827, lng: 80.2707, msg: "Case #1050 - Chennai" }
+    ];
+
+    cases.forEach(c => {
+      L.marker([c.lat, c.lng]).addTo(map).bindPopup(c.msg);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script type="module" src="firebaseauth.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBz9ccusgDprLMfLM6pBl",
+    authDomain: "safereach-c682d.firebaseapp.com",
+    projectId: "safereach-c682d",
+    storageBucket: "safereach-c682d.firebasestorage.app",
+    messagingSenderId: "294513196252",
+    appId: "1:294513196252:web:4e10a554d27d267578c819"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+</script>
+
+    <title>SafeReach - Connect Help Faster</title>
+    
+  </head>
+
+  <body class="bg-gray-900 text-gray-100">
+
+    <!-- HEADER -->
+    <header class="bg-gray-900/80 backdrop-blur border-b border-gray-800 fixed top-0 left-0 w-full z-50">
+      <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+
+        <div class="flex items-center gap-6">
+          <a href="#" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold text-lg">
+              S
+            </div>
+            <span class="text-xl font-semibold">SafeReach</span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-6 text-gray-300 font-medium">
+            <a href="index.html" class="hover:text-white transition">Home</a>
+<a href="report.html" class="hover:text-white transition">Report</a>
+<a href="dashboard.html" class="hover:text-white transition">Dashboard</a>
+<a href="ngos.html" class="hover:text-white transition">NGOs</a>
+<a href="about.html" class="hover:text-white transition">About</a>
+<a href="contact.html" class="hover:text-white transition">Contact</a>
+<a href="ngoregistration.html" class="hover:text-white transition">NGO Registration</a>
+
+          </nav>
+        </div>
+
+        <a href="#login-section" class="bg-green-600 hover:bg-green-500 text-white py-2 px-5 rounded-lg font-semibold hidden md:inline-block">
+          Login
+        </a>
+
+        <button id="mobileMenuBtn" class="md:hidden p-2 bg-gray-800 rounded">
+          
+        </button>
+      </div>
+
+      <!-- MOBILE MENU -->
+      <div id="mobileMenu" class="md:hidden hidden bg-gray-800 border-t border-gray-700">
+        <div class="px-4 py-3 space-y-2">
+         <a href="index.html" class="hover:text-white transition">Home</a>
+<a href="report.html" class="hover:text-white transition">Report</a>
+<a href="dashboard.html" class="hover:text-white transition">Dashboard</a>
+<a href="ngos.html" class="hover:text-white transition">NGOs</a>
+<a href="about.html" class="hover:text-white transition">About</a>
+<a href="contact.html" class="hover:text-white transition">Contact</a>
+<a href="ngoregistration.html" class="hover:text-white transition">NGO Registration</a>
+
+          <a href="#login-section" class="block py-2 hover:text-white">Login</a>
+        </div>
+      </div>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="relative w-full h-[90vh] flex items-center justify-center text-center bg-cover bg-center"
+      style="background-image: url('https://images.unsplash.com/photo-1526251190368-568f0d1d3f71?auto=format&fit=crop&w=1400&q=60');">
+
+      <div class="absolute inset-0 bg-black/60"></div>
+
+      <div class="relative z-10 max-w-3xl px-4 animate-fade-in">
+        <h1 class="text-5xl font-bold mb-6">Every Report Can Save a Life</h1>
+        <p class="text-gray-300 mb-8 text-lg">
+          SafeReach connects vulnerable elderly people and orphaned children with trusted NGOs faster and safer than ever.
+        </p>
+        <a href="report.html" class="bg-green-600 hover:bg-green-500 text-white py-3 px-8 rounded-lg font-bold text-lg">
+          Report Now
+        </a>
+      </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="py-20 container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">How SafeReach Works</h2>
+
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <div class="bg-gray-800 p-8 rounded-xl shadow-lg hover:scale-105 transition transform">
+          <div class="text-green-500 text-4xl font-bold mb-4">1</div>
+          <h3 class="text-xl font-bold mb-3">Report Someone in Need</h3>
+          <p class="text-gray-300">
+            Anyone can instantly report an elderly person or orphaned child who needs help.
+          </p>
+        </div>
+
+        <div class="bg-gray-800 p-8 rounded-xl shadow-lg hover:scale-105 transition transform">
+          <div class="text-green-500 text-4xl font-bold mb-4">2</div>
+          <h3 class="text-xl font-bold mb-3">We Verify & Forward</h3>
+          <p class="text-gray-300">
+            SafeReach carefully verifies each case and routes it to the right NGO.
+          </p>
+        </div>
+
+        <div class="bg-gray-800 p-8 rounded-xl shadow-lg hover:scale-105 transition transform">
+          <div class="text-green-500 text-4xl font-bold mb-4">3</div>
+          <h3 class="text-xl font-bold mb-3">NGOs Respond Immediately</h3>
+          <p class="text-gray-300">
+            NGOs near the location receive real-time alerts and take action.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- IMPACT COUNTER SECTION -->
+<section class="py-20 bg-gray-800 border-y border-gray-700">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold text-white mb-3">Our Impact</h2>
+    <p class="text-gray-300 mb-12">
+      Together, we’re making a real difference for orphaned children and abandoned elders.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+      <div>
+        <h3 class="impact-number text-5xl font-extrabold text-green-400" data-target="1200">0</h3>
+        <p class="text-gray-300 mt-2">Children Supported</p>
+      </div>
+
+      <div>
+        <h3 class="impact-number text-5xl font-extrabold text-green-400" data-target="850">0</h3>
+        <p class="text-gray-300 mt-2">Elders Assisted</p>
+      </div>
+
+      <div>
+        <h3 class="impact-number text-5xl font-extrabold text-green-400" data-target="45">0</h3>
+        <p class="text-gray-300 mt-2">Partner NGOs</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- NGO PARTNERS -->
+    <section class="py-20 container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-10">Our Verified Partners</h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-6 opacity-70">
+        <div class="bg-gray-800 h-20 rounded"></div>
+        <div class="bg-gray-800 h-20 rounded"></div>
+        <div class="bg-gray-800 h-20 rounded"></div>
+        <div class="bg-gray-800 h-20 rounded"></div>
+        <div class="bg-gray-800 h-20 rounded"></div>
+      </div>
+    </section>
+
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 bg-gray-900">
+      <h2 class="text-3xl font-bold text-center mb-12">Stories of Hope</h2>
+
+      <div class="container mx-auto px-6 grid md:grid-cols-3 gap-10">
+
+        <div class="bg-gray-800 p-6 rounded-lg shadow">
+          <p class="text-gray-300 italic">
+            “Thanks to SafeReach, our NGO reached an abandoned senior within 30 minutes.”
+          </p>
+          <p class="mt-4 text-green-400 font-semibold">– Helping Hands NGO</p>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-lg shadow">
+          <p class="text-gray-300 italic">
+            “This platform saves precious time in emergencies.”
+          </p>
+          <p class="mt-4 text-green-400 font-semibold">– Care4All Foundation</p>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-lg shadow">
+          <p class="text-gray-300 italic">
+            “A powerful bridge between citizens and NGOs.”
+          </p>
+          <p class="mt-4 text-green-400 font-semibold">– Hope Shelter Trust</p>
+        </div>
+
+      </div>
+    </section>
+
+
+   <!-- SERIOUS CALL TO ACTION -->
+<section class="py-24 px-6 text-center bg-gray-900 border-b border-gray-800">
+  <h2 class="text-4xl font-bold text-white">Be the Difference Today</h2>
+
+  <p class="text-gray-300 max-w-2xl mx-auto mt-4 mb-10">
+    Your one report can protect a child or save an abandoned senior.
+    SafeReach connects vulnerable people with NGOs who respond immediately.
+  </p>
+
+  <a href="report.html" class="bg-green-600 hover:bg-green-500 text-white py-4 px-10 rounded-lg text-lg font-semibold transition">
+    Report Now
+  </a>
+</section>
+
+
+
+<section id="login-section" class="py-24 flex items-center justify-center bg-gray-900">
+  <div class="bg-gray-800 p-8 rounded-lg shadow-lg w-96" id="loginBox">
+    <h2 class="text-white text-2xl font-bold mb-6 text-center">Login</h2>
+
+    <form id="loginForm">
+      <label class="block text-gray-300 mb-2">Email</label>
+      <input type="email" id="loginEmail" class="w-full mb-4 px-3 py-2 rounded bg-gray-700 text-white" placeholder="Enter your email" required />
+
+      <label class="block text-gray-300 mb-2">Password</label>
+      <input type="password" id="loginPassword" class="w-full mb-6 px-3 py-2 rounded bg-gray-700 text-white" placeholder="Enter your password" required />
+
+      <button type="button" id="loginBtn" class="w-full bg-green-600 py-2 rounded hover:bg-green-500 text-white font-semibold">
+        Login
+      </button>
+    </form>
+
+    <p class="mt-6 text-gray-300 text-sm leading-relaxed">
+      SafeReach bridges vulnerable groups and trusted NGOs. Every report submitted helps someone get the care they need.
+    </p>
+  </div>
+</section>
+
+<script>
+const loginBtn = document.getElementById('loginBtn');
+const loginBox = document.getElementById('loginBox');
+
+// Check if user already "logged in"
+if(localStorage.getItem('fakeUserEmail')) {
+  showDashboard(localStorage.getItem('fakeUserEmail'));
+}
+
+loginBtn.addEventListener('click', function() {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+
+  if(email && password) {
+    localStorage.setItem('fakeUserEmail', email); // fake session
+    showDashboard(email);
+  } else {
+    alert('Please enter email and password');
+  }
+});
+
+function showDashboard(email) {
+  loginBox.innerHTML = `
+    <h2 class="text-white text-2xl font-bold mb-4 text-center">Dashboard</h2>
+    <p class="text-gray-300 mb-4">Welcome back, <span class="font-semibold">${email}</span></p>
+    <div class="space-y-3">
+      <button class="w-full bg-green-600 py-2 rounded hover:bg-green-500 text-white font-semibold" id="submitReportBtn">Submit a Report</button>
+      <button class="w-full bg-gray-700 py-2 rounded hover:bg-gray-600 text-white font-semibold" id="viewHistoryBtn">View My Reports</button>
+      <button class="w-full bg-red-600 py-2 rounded hover:bg-red-500 text-white font-semibold" id="logoutBtn">Logout</button>
+    </div>
+  `;
+
+  // Logout
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('fakeUserEmail');
+    location.reload();
+  });
+
+  // Redirect to report page
+  document.getElementById('submitReportBtn').addEventListener('click', () => {
+    window.location.href = 'report.html'; // replace with your actual report page
+  });
+
+  // Show fake report history
+  document.getElementById('viewHistoryBtn').addEventListener('click', () => {
+    loginBox.innerHTML = `
+      <h2 class="text-white text-2xl font-bold mb-4 text-center">My Reports</h2>
+      <table class="w-full text-left text-gray-200 border border-gray-700">
+        <thead class="bg-gray-700">
+          <tr>
+            <th class="px-3 py-2">Tracking ID</th>
+            <th class="px-3 py-2">Category</th>
+            <th class="px-3 py-2">Priority</th>
+            <th class="px-3 py-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-gray-700"><td class="px-3 py-2">SR-AB12-3456</td><td>Orphaned Child</td><td>High</td><td>Resolved</td></tr>
+          <tr class="border-t border-gray-700"><td class="px-3 py-2">SR-CD34-7890</td><td>Medical Emergency</td><td>Medium</td><td>In Progress</td></tr>
+          <tr class="border-t border-gray-700"><td class="px-3 py-2">SR-EF56-1234</td><td>Abandoned Elder</td><td>Urgent</td><td>Pending</td></tr>
+        </tbody>
+      </table>
+      <button id="backToDashboardBtn" class="mt-4 w-full bg-gray-700 py-2 rounded hover:bg-gray-600 text-white font-semibold">Back to Dashboard</button>
+    `;
+
+    document.getElementById('backToDashboardBtn').addEventListener('click', () => {
+      showDashboard(email);
+    });
+  });
+}
+</script>
+
+
+
+
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-10">
+      <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between text-gray-400">
+        <div>
+          <h3 class="text-xl font-bold text-white">SafeReach</h3>
+          <p class="text-sm">© 2025 SafeReach. All rights reserved.</p>
+        </div>
+        <div class="flex gap-6 mt-4 md:mt-0">
+          <a href="#" class="hover:text-white">About</a>
+          <a href="#" class="hover:text-white">Contact</a>
+          <a href="#" class="hover:text-white">NGO Registration</a>
+        </div>
+      </div>
+    </footer>
+
+
+    <!-- SCRIPT -->
+    <script>
+      const btn = document.getElementById("mobileMenuBtn");
+      const menu = document.getElementById("mobileMenu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+    </script>
+
+    <!-- ANIMATIONS -->
+    <style>
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fade-in 1.3s ease-out forwards;
+      }
+    </style>
+    <!-- IMPACT COUNTER SCRIPT -->
+<script>
+  const counters = document.querySelectorAll('.impact-number');
+
+  counters.forEach(counter => {
+    let target = +counter.getAttribute('data-target');
+    let count = 0;
+
+    const updateCounter = () => {
+      let increment = target / 100;
+
+      if (count < target) {
+        count += increment;
+        counter.innerText = Math.floor(count);
+        requestAnimationFrame(updateCounter);
+      } else {
+        counter.innerText = target;
+      }
+    };
+
+    updateCounter();
+  });
+</script>
+
+
+  </body>
+</html>
